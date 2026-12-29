@@ -1,0 +1,15 @@
+# MiPropIA
+
+> Gestor inmobiliario con IA para Argentina: análisis de contratos de locación y boletos, alertas DNU 70/2023, calculadora de sellado en 24 provincias + CABA y vencimientos.
+
+Desarrollado por LABStudio.pna (Paraná, Entre Ríos, Argentina).
+
+## Páginas principales
+- Landing: https://labstudiopna.github.io/MiPropIA/
+- Aplicación / Agente: https://labstudiopna.github.io/MiPropIA/agente-inmobiliario.html
+- Guía Completa: https://labstudiopna.github.io/MiPropIA/guia-completa.html
+- Términos y Privacidad: https://labstudiopna.github.io/MiPropIA/terminos.html
+
+## Contacto
+- Email: labstudio.pna@gmail.com
+- Web estudio: https://labstudiopna.github.io/
