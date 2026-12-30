@@ -7,17 +7,29 @@
 
   const CFG = {"name": "MiPropIA", "accent": "#2563EB", "accent2": "#1D4ED8", "wa": "https://wa.me/5493435344597?text=Hola%2C%20necesito%20ayuda%20con%20MiPropIA", "welcome": "¡Hola! Soy el Agente 24/7 de MiPropIA. Preguntame sobre análisis de contratos DNU 70/2023, sellado por provincia, vencimientos o cómo empezar.", "chips": ["¿Qué contratos analiza?", "Sellado en 24 provincias", "¿Cómo instalo la App?", "Privacidad de contratos"], "fallback": "Podés abrir MiPropIA directamente desde el botón superior, revisar la Guía Completa o escribirnos por WhatsApp (+54 9 3435 344597) o a labstudio.pna@gmail.com.", "kb": [{"k": ["contrato", "locacion", "boleto", "alquiler", "dnu", "pdf"], "a": "Subí contratos de locación o boletos de compraventa en PDF/imagen: MiPropIA detecta alertas bajo DNU 70/2023, cláusulas de ajuste ICL/IPC y obligaciones clave en segundos."}, {"k": ["sellado", "provincia", "caba", "comision", "calculo"], "a": "Incluye calculadora de impuesto de sellos para las 24 provincias + CABA y honorarios/comisiones inmobiliarias."}, {"k": ["instalar", "app", "pwa", "celular", "android", "iphone"], "a": "Tocá el botón '📲 App' arriba en este chat para instalar MiPropIA en tu celular o computadora como aplicación web (PWA)."}, {"k": ["privacidad", "datos", "seguro", "terminos", "guardar"], "a": "Los contratos se procesan con privacidad total y tus vencimientos quedan en tu navegador. Consultá Términos y Privacidad o escribinos a labstudio.pna@gmail.com."}, {"k": ["precio", "plan", "gratis", "prueba", "api", "empezar"], "a": "Podés probar MiPropIA gratis siguiendo los 3 pasos de la Guía Completa. Si querés un plan para tu inmobiliaria, escribinos por WhatsApp al +54 9 3435 344597."}]};
   const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-  let deferredPrompt = null;
+  const isIOS = (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && !window.MSStream;
+  let deferredPrompt = window.__labDeferredPrompt || null;
 
   // 1. Service Worker (PWA)
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
     });
   }
 
-  window.addEventListener("beforeinstallprompt", (e) => {
+  
+  window.addEventListener("lab-pwa-ready", () => {
+    if (window.__labDeferredPrompt) {
+      deferredPrompt = window.__labDeferredPrompt;
+      document.querySelectorAll("[data-install-pwa], #landingInstallPwaBtn, #installPwaBtn, #appInstallPwaBtn, #campoPwaBtn").forEach((b) => {
+        if (b) b.style.display = "inline-flex";
+      });
+    }
+  });
+  if (window.__labDeferredPrompt) {
+    deferredPrompt = window.__labDeferredPrompt;
+  }
+window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredPrompt = e;
     document.querySelectorAll("[data-install-pwa], #landingInstallPwaBtn, #installPwaBtn").forEach((b) => {
